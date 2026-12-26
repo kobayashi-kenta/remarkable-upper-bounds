@@ -4,7 +4,7 @@ function C2_verify
     %%  Parameters  %%
     n = 20;
     ha = 1 / sym(50); hb = 1 / sym(50);
-    ca = sym(5); cb = sym(3);
+    ca = sym(5); cb = sym(3); cc = 51 / sym(50);
 
     disp('Step 1: Create index');
 
@@ -47,11 +47,12 @@ function C2_verify
     z = F_alpha_1(s, c1, c2, c3, w1, w2, w3, u0);
     B = create_coefficient_matrix(z, variables);
 
-	lambda = L2ab(a, b) / sym(n^2) * sym(n^2-1) ...
-	        / (1+ca*ha^2) / (1+cb*hb^2);
+    lambda = L2ab(a, b) / sym(n^2) * sym(n^2-1) ...
+            / (1+ca*ha^2) / (1+cb*hb^2);
     Mab = lambda * B - A;
 
-	lambda = L2ab(a, 0) / sym(n^2) * sym(n^2-1) / (1+ca*ha^2);
+    lambda = L2ab(a, b) / sym(n^2) * sym(n^2-1) ...
+            / (1+ca*ha^2) / cc;
     Ma0 = lambda * B - A;
 
     disp('Step 3: Verify the inequality for 1/10 <= b <= 1');
@@ -76,7 +77,7 @@ function C2_verify
     for l = 0:250
         a = l / intval(500);
         M = eval(Ma0);
-  	    verify();
+        verify();
     end
 
     disp('Verification completed.');

@@ -4,7 +4,7 @@ function C3_verify
     %%  Parameters  %%
     n = 20;
     ha = 1 / sym(50); hb = 1 / sym(50);
-    ca = sym(6); cb = sym(8);
+    ca = sym(6); cb = sym(8); cc = 51 / sym(50);
 
     disp('Step 1: Create index');
 
@@ -40,12 +40,13 @@ function C3_verify
     B1 = create_coefficient_matrix(z, variables);
     B2 = B1.*[e -e; -e e];
 
-	lambda = L3ab(a, b) / sym(n^4) * sym(n^4-1) ...
-	        / (1+ca*ha^2) / (1+cb*hb^2);
-	M1ab = lambda * B1 - A1;
+    lambda = L3ab(a, b) / sym(n^4) * sym(n^4-1) ...
+            / (1+ca*ha^2) / (1+cb*hb^2);
+    M1ab = lambda * B1 - A1;
     M2ab = lambda * B2 - A2;
 
-	lambda = L3ab(a, 0) / sym(n^4) * sym(n^4-1) / (1+ca*ha^2);
+    lambda = L3ab(a, b) / sym(n^4) * sym(n^4-1) ...
+            / (1+ca*ha^2) / cc;
     M1a0 = lambda * B1 - A1;
     M2a0 = lambda * B2 - A2;
 
@@ -59,8 +60,8 @@ function C3_verify
         xk = ceil(yk/40);
         for l = 0:xk
             a = l / intval(2*xk);
-	        M1 = eval(M1ab);
-    	    M2 = eval(M2ab);
+            M1 = eval(M1ab);
+            M2 = eval(M2ab);
             verify();
         end
         yk = floor(yk*51/50);
@@ -72,8 +73,8 @@ function C3_verify
     for l = 0:250
         a = l / intval(500);
         M1 = eval(M1a0);
-   	    M2 = eval(M2a0);
-  	    verify();
+        M2 = eval(M2a0);
+        verify();
     end
 
     disp('Verification completed.');
